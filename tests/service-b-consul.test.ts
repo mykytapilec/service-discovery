@@ -18,8 +18,9 @@ describe('Service B Consul integration', () => {
       consulAddress: 'http://127.0.0.1:8500/',
       serviceId: 'service-b',
       serviceName: 'service-b',
-      serviceAddress: 'host.docker.internal',
+      serviceAddress: '127.0.0.1',
       servicePort: 3103,
+      healthCheckAddress: 'host.docker.internal',
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
@@ -35,8 +36,14 @@ describe('Service B Consul integration', () => {
     expect(body).toMatchObject({
       ID: 'service-b',
       Name: 'service-b',
-      Address: 'host.docker.internal',
+      Address: '127.0.0.1',
       Port: 3103,
+      Check: {
+        HTTP: 'http://host.docker.internal:3103/health',
+        Interval: '10s',
+        Timeout: '2s',
+        DeregisterCriticalServiceAfter: '1m',
+      },
     });
   });
 
@@ -71,8 +78,9 @@ describe('Service B Consul integration', () => {
         consulAddress: 'http://127.0.0.1:8500',
         serviceId: 'service-b',
         serviceName: 'service-b',
-        serviceAddress: 'host.docker.internal',
+        serviceAddress: '127.0.0.1',
         servicePort: 3103,
+        healthCheckAddress: 'host.docker.internal',
       }),
     ).rejects.toThrow('Consul registration failed with status 500');
   });
