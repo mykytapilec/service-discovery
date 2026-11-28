@@ -55,8 +55,9 @@ const start = async (): Promise<void> => {
       consulAddress,
       serviceId,
       serviceName,
-      serviceAddress,
+      serviceAddress: '127.0.0.1',
       servicePort: port,
+      healthCheckAddress: serviceAddress,
     });
 
     isRegistered = true;

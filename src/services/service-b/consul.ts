@@ -4,6 +4,7 @@ interface ServiceRegistrationOptions {
   serviceName: string;
   serviceAddress: string;
   servicePort: number;
+  healthCheckAddress: string;
 }
 
 export async function registerService(options: ServiceRegistrationOptions): Promise<void> {
@@ -20,7 +21,7 @@ export async function registerService(options: ServiceRegistrationOptions): Prom
       Address: options.serviceAddress,
       Port: options.servicePort,
       Check: {
-        HTTP: `http://${options.serviceAddress}:${options.servicePort}/health`,
+        HTTP: `http://${options.healthCheckAddress}:${options.servicePort}/health`,
         Interval: '10s',
         Timeout: '2s',
         DeregisterCriticalServiceAfter: '1m',
