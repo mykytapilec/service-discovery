@@ -17,6 +17,8 @@
     "dev:service-a": "tsx watch src/services/service-a/server.ts",
     "start:service-a": "node dist/src/services/service-a/server.js",
     "dev:service-b": "tsx watch src/services/service-b/server.ts",
-    "start:service-b": "node dist/src/services/service-b/server.js"
+    "start:service-b": "node dist/src/services/service-b/server.js",
+    "dev:service-c": "tsx watch src/services/service-c/server.ts",
+    "start:service-c": "node dist/src/services/service-c/server.js"
   }
 }
